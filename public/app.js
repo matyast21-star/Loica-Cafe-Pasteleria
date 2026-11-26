@@ -247,6 +247,14 @@ function renderClub(popIndex){
   const msg = left <= 0 ? "¡Completaste tu tarjeta! Tu café con torta va por nosotros. Muéstrala en caja para canjear."
     : `${club.stamps ? `Llevas ${club.stamps} de ${CLUB.goal}. ` : ""}Te faltan ${left} para tu café con torta.`;
   $$("[data-loyalty-msg]").forEach(e => e.textContent = msg);
+  mcard.dataset.complete = String(left <= 0);
+  $("[data-stamp-count]").textContent = `${club.stamps} de ${CLUB.goal} sellos`;
+  const progress = left <= 0 ? "¡Premio listo! Canjéalo en caja."
+    : left === 1 ? "Te falta 1 sello para tu premio."
+    : `Te faltan ${left} sellos para tu premio.`;
+  const progressLabel = $("[data-card-progress]");
+  if (progressLabel.textContent !== progress) progressLabel.textContent = progress;
+  $("[data-card-key-label]").textContent = left <= 0 ? "Canjear en caja" : "Sellar con clave";
   $("[data-key-submit]").textContent = left <= 0 ? "Canjear premio" : "Sellar";
 }
 $$("[data-loyalty-name]").forEach(i => i.addEventListener("input", e => { club.name = e.target.value; saveClub(); renderClub(); }));

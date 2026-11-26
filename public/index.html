@@ -379,17 +379,23 @@
       <span>Nombre</span>
       <input type="text" maxlength="28" placeholder="Escribe tu nombre" data-loyalty-name autocomplete="given-name">
     </label>
-    <div class="stamps stamps--big" data-stamps aria-live="polite"></div>
-    <p class="mcard__msg" data-loyalty-msg></p>
+    <section class="mcard__progress" aria-labelledby="mcard-reward">
+      <div class="mcard__reward">
+        <h3 id="mcard-reward">Café con torta</h3>
+        <span data-stamp-count></span>
+      </div>
+      <div class="stamps stamps--big" data-stamps aria-hidden="true"></div>
+      <p class="mcard__msg" data-card-progress role="status"></p>
+    </section>
 
     <div class="mcard__actions" data-mode="menu">
-      <button type="button" class="mcard__act" data-mode-go="scan">
+      <button type="button" class="mcard__act mcard__act--primary" data-mode-go="scan">
         <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
         <span><b>Escanear QR de caja</b><small>Apunta al código que te muestran en caja</small></span>
       </button>
       <button type="button" class="mcard__act" data-mode-go="key">
         <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12h9M18 12v3M21 12v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-        <span><b>Sellar con clave</b><small>El personal escribe la clave en tu celular</small></span>
+        <span><b data-card-key-label>Sellar con clave</b><small>Para el personal de caja</small></span>
       </button>
     </div>
 
