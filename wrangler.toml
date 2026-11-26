@@ -1,0 +1,12 @@
+# Cloudflare Pages — Loica Pastelería & Cafetería
+name = "loica-cafe-pasteleria"
+pages_build_output_dir = "public"
+compatibility_date = "2025-09-01"
+
+# Carta, vitrina, ajustes y fotos subidas desde /admin
+[[kv_namespaces]]
+binding = "CONTENT"
+id = "b45a7050576c4fe2a8c2e462f658b821"
+
+# La clave del panel NO va aquí: es el secreto ADMIN_PASSWORD
+# (Cloudflare → Workers & Pages → loica-cafe-pasteleria → Settings → Variables and Secrets).

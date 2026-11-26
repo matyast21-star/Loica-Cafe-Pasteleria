@@ -1,0 +1,247 @@
+{
+  "settings": {
+    "whatsapp": "56978975742",
+    "bikeDiscount": 10
+  },
+  "menu": [
+    {
+      "cat": "Tortas y pasteles",
+      "note": "Hechas cada mañana",
+      "items": [
+        {
+          "id": "lucuma-manjar",
+          "name": "Torta lúcuma manjar",
+          "desc": "Bizcocho esponjoso, crema de lúcuma y manjar.",
+          "price": 3800,
+          "tag": "Favorita"
+        },
+        {
+          "id": "chocolate-nutella",
+          "name": "Torta chocolate Nutella",
+          "desc": "Bizcocho de chocolate y mousse de Nutella.",
+          "price": 3900
+        },
+        {
+          "id": "frutilla-crema",
+          "name": "Torta frutilla crema",
+          "desc": "Capas de crema chantilly y frutillas frescas.",
+          "price": 3800
+        },
+        {
+          "id": "tres-leches",
+          "name": "Torta de la casa",
+          "desc": "Bizcocho de vainilla con crema y manjar.",
+          "price": 3600
+        },
+        {
+          "id": "pie-limon",
+          "name": "Pie de limón",
+          "desc": "Masa crocante, crema de limón y merengue tostado.",
+          "price": 3200
+        },
+        {
+          "id": "kuchen",
+          "name": "Kuchen del día",
+          "desc": "Pregunta por el sabor de hoy.",
+          "price": 2900
+        },
+        {
+          "id": "torta-entera",
+          "name": "Torta entera (encargo)",
+          "desc": "Elige el sabor en las notas. Encargo con 48 horas.",
+          "price": 28000,
+          "tag": "Encargo"
+        }
+      ]
+    },
+    {
+      "cat": "Café",
+      "note": "Grano de especialidad",
+      "items": [
+        {
+          "id": "espresso",
+          "name": "Espresso",
+          "desc": "Nuestro café de grano de especialidad.",
+          "price": 1800
+        },
+        {
+          "id": "americano",
+          "name": "Americano",
+          "desc": "Espresso alargado con agua caliente.",
+          "price": 2000
+        },
+        {
+          "id": "capuccino",
+          "name": "Capuccino",
+          "desc": "Espresso, leche vaporizada y espuma.",
+          "price": 2800
+        },
+        {
+          "id": "latte",
+          "name": "Latte",
+          "desc": "Suave, con mucha leche cremosa.",
+          "price": 2800
+        },
+        {
+          "id": "choco-naranja",
+          "name": "Chocolate caliente con naranja",
+          "desc": "Con crema, salsa de chocolate y un toque cítrico.",
+          "price": 3300,
+          "tag": "Temporada"
+        },
+        {
+          "id": "cafe-bolsa",
+          "name": "Café Loica en grano (bolsa)",
+          "desc": "Café de especialidad para llevar a casa.",
+          "price": 9900,
+          "tag": "Nuevo"
+        }
+      ]
+    },
+    {
+      "cat": "Bebidas frías",
+      "note": "Para la terraza",
+      "items": [
+        {
+          "id": "te-helado",
+          "name": "Té helado de la casa",
+          "desc": "Infusión fría con hielo y fruta.",
+          "price": 2500
+        },
+        {
+          "id": "cafe-helado",
+          "name": "Café helado",
+          "desc": "Espresso, leche fría y hielo.",
+          "price": 2900
+        },
+        {
+          "id": "jugo-natural",
+          "name": "Jugo natural",
+          "desc": "Fruta de temporada recién exprimida.",
+          "price": 3000
+        },
+        {
+          "id": "bebida",
+          "name": "Bebidas",
+          "desc": "Lata o botella individual.",
+          "price": 1500
+        }
+      ]
+    },
+    {
+      "cat": "Galletas y dulces",
+      "note": "Para llevar o regalar",
+      "items": [
+        {
+          "id": "galletas",
+          "name": "Galletas decoradas",
+          "desc": "Mantequilla con glasé, perfectas para regalar.",
+          "price": 1200
+        },
+        {
+          "id": "merengues",
+          "name": "Merengues de colores",
+          "desc": "Bolsa para compartir.",
+          "price": 2000
+        }
+      ]
+    }
+  ],
+  "gallery": [
+    {
+      "id": "g1",
+      "type": "video",
+      "src": "assets/media/v-loica-abierto.mp4",
+      "poster": "assets/media/v-terraza.jpg",
+      "cap": "Bienvenidos a Loica",
+      "sub": "Terraza, galletas y tortas",
+      "url": "https://www.instagram.com/loicapasteleria/reel/C1AfKgsuOK6/"
+    },
+    {
+      "id": "g2",
+      "type": "photo",
+      "src": "assets/media/p-lucuma.jpg",
+      "cap": "Hoy lúcuma manjar en bizcocho",
+      "sub": "14 de octubre",
+      "url": "https://www.instagram.com/loicapasteleria/p/DefUeZkvZlY/"
+    },
+    {
+      "id": "g3",
+      "type": "video",
+      "src": "assets/media/v-chocolate-naranja.mp4",
+      "poster": "assets/media/v-chocolate-naranja.jpg",
+      "cap": "Chocolate caliente con toques de naranja",
+      "sub": "29 de octubre",
+      "url": "https://www.instagram.com/loicapasteleria/reel/DfF1WjgxEDJ/"
+    },
+    {
+      "id": "g4",
+      "type": "photo",
+      "src": "assets/media/p-torta-frutilla.jpg",
+      "cap": "Torta de frutilla con crema",
+      "sub": "3 de octubre",
+      "url": "https://www.instagram.com/loicapasteleria/p/DeDADgUhfU4/"
+    },
+    {
+      "id": "g5",
+      "type": "video",
+      "src": "assets/media/v-torta-chocolate.mp4",
+      "poster": "assets/media/v-torta-chocolate.jpg",
+      "cap": "Torta de chocolate con galletas",
+      "sub": "La última semana antes de vacaciones",
+      "url": "https://www.instagram.com/loicapasteleria/reel/DfVGCERxaWA/"
+    },
+    {
+      "id": "g6",
+      "type": "photo",
+      "src": "assets/media/p-cafe.jpg",
+      "cap": "Nuestro café de especialidad",
+      "sub": "Ya disponible en ambos locales",
+      "url": "https://www.instagram.com/loicapasteleria/p/DeXW4a2Fkg8/"
+    },
+    {
+      "id": "g7",
+      "type": "video",
+      "src": "assets/media/v-nutella.mp4",
+      "poster": "assets/media/v-nutella.jpg",
+      "cap": "Hoy chocolate Nutella",
+      "sub": "23 de octubre",
+      "url": "https://www.instagram.com/loicapasteleria/reel/De2UNweBOV1/"
+    },
+    {
+      "id": "g8",
+      "type": "photo",
+      "src": "assets/media/p-domingo.jpg",
+      "cap": "Domingo de torta",
+      "sub": "18 de octubre",
+      "url": "https://www.instagram.com/loicapasteleria/p/DepdzW7Fl9n/"
+    },
+    {
+      "id": "g9",
+      "type": "video",
+      "src": "assets/media/v-capuccino.mp4",
+      "poster": "assets/media/v-capuccino.jpg",
+      "cap": "Capuccino y trozo de torta",
+      "sub": "La combinación de siempre",
+      "url": "https://www.instagram.com/loicapasteleria/reel/DfQDZBShlGp/"
+    },
+    {
+      "id": "g10",
+      "type": "video",
+      "src": "assets/media/v-te.mp4",
+      "poster": "assets/media/v-te.jpg",
+      "cap": "Té helado para la tarde",
+      "sub": "1 de noviembre",
+      "url": "https://www.instagram.com/loicapasteleria/reel/DfNlG3MBl0T/"
+    },
+    {
+      "id": "g11",
+      "type": "video",
+      "src": "assets/media/v-cumple.mp4",
+      "poster": "assets/media/v-cumple.jpg",
+      "cap": "10% en tu cumpleaños",
+      "sub": "En tortas enteras, con tu carnet",
+      "url": "https://www.instagram.com/loicapasteleria/reel/C_tEGFOPS3s/"
+    }
+  ]
+}

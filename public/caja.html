@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Caja · Club Loica</title>
+<link rel="icon" href="assets/media/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Caveat:wght@700&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--negro:#0B0D15; --rojo:#E10600; --crema:#F7EFE3; --cafe:#6B3E2E; --avena:#D9B586}
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  body{margin:0; min-height:100vh; background:var(--negro); color:var(--crema); font:500 16px/1.5 "Montserrat", system-ui, sans-serif; display:grid; place-items:center; padding:24px}
+  .wordmark{font-family:"Alfa Slab One", serif; color:var(--rojo)}
+  .script{font-family:"Caveat", cursive; font-weight:700}
+  .box{width:min(460px,100%); text-align:center}
+  .brand{font-size:56px; line-height:1}
+  .brand .script{font-size:40px; color:var(--avena); margin-left:6px}
+  h1{font:400 clamp(28px,6vw,40px)/1.05 "Anton", sans-serif; text-transform:uppercase; margin:18px 0 6px}
+  p{margin:0 0 18px; opacity:.85}
+  .qr{background:var(--crema); border-radius:28px; padding:22px; display:inline-grid; place-items:center; box-shadow:0 24px 50px rgba(0,0,0,.45)}
+  .qr canvas,.qr img{width:min(300px,70vw) !important; height:auto !important; display:block}
+  .bar{height:6px; border-radius:3px; background:rgba(247,239,227,.15); overflow:hidden; margin:18px auto 6px; width:min(344px,80vw)}
+  .bar i{display:block; height:100%; background:var(--rojo); transform-origin:left}
+  .small{font-size:13px; opacity:.6}
+  input{width:100%; font:600 18px "Montserrat"; padding:14px; border-radius:14px; border:2px solid rgba(247,239,227,.2); background:#141722; color:var(--crema); text-align:center}
+  input:focus{outline:none; border-color:var(--avena)}
+  button{font:600 15px "Montserrat"; min-height:48px; padding:12px 22px; border-radius:999px; border:0; background:var(--rojo); color:#fff; cursor:pointer; margin-top:12px; width:100%}
+  button.ghost{background:transparent; border:1px solid rgba(247,239,227,.25); color:var(--crema); width:auto}
+  .err{color:#ff8a80; min-height:1.4em; font-weight:600; margin:8px 0 0}
+</style>
+</head>
+<body>
+  <main class="box">
+    <div class="brand"><span class="wordmark">LoicA</span><span class="script">Club</span></div>
+
+    <form id="lock">
+      <h1>Pantalla de caja</h1>
+      <p>Escribe la clave del personal para mostrar el código QR de sellos.</p>
+      <input type="password" id="key" placeholder="Clave del personal" autocomplete="off" autocapitalize="none" spellcheck="false" aria-label="Clave del personal">
+      <p class="err" id="err"></p>
+      <button type="submit">Mostrar QR</button>
+    </form>
+
+    <section id="screen" hidden>
+      <h1>Escanea y suma tu sello</h1>
+      <p>Abre la cámara de tu celular y apunta a este código.</p>
+      <div class="qr" id="qr" role="img" aria-label="Código QR para sumar un sello"></div>
+      <div class="bar"><i id="bar"></i></div>
+      <p class="small">El código cambia cada minuto.</p>
+      <button type="button" class="ghost" id="full">Pantalla completa</button>
+    </section>
+  </main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  const lock = document.getElementById("lock"), screen = document.getElementById("screen");
+  const qrBox = document.getElementById("qr"), bar = document.getElementById("bar"), err = document.getElementById("err");
+  let staffKey = "", token = "", expires = 0, windowMs = 60000, fetching = false;
+
+  // pide al servidor el código vigente (el secreto nunca llega a esta pantalla)
+  async function fetchToken(){
+    const r = await fetch("/api/club/token", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ key: staffKey }) });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || "No se pudo obtener el código.");
+    windowMs = d.windowSec * 1000; expires = Date.now() + d.msLeft;
+    if (d.token !== token){
+      token = d.token;
+      const url = new URL("./?sello=" + token, location.href).toString();
+      qrBox.innerHTML = "";
+      new QRCode(qrBox, { text: url, width: 600, height: 600, colorDark: "#0B0D15", colorLight: "#F7EFE3", correctLevel: QRCode.CorrectLevel.M });
+      qrBox.title = "";
+    }
+  }
+  async function unlock(key){
+    staffKey = key;
+    await fetchToken();
+    lock.hidden = true; screen.hidden = false;
+    try { sessionStorage.setItem("loica:caja", key); } catch (e) {}
+    requestAnimationFrame(loop);
+  }
+  lock.addEventListener("submit", async e => {
+    e.preventDefault(); err.textContent = "";
+    try { await unlock(document.getElementById("key").value); }
+    catch (x){ err.textContent = x.message; }
+  });
+  try { const k = sessionStorage.getItem("loica:caja"); if (k) unlock(k).catch(() => sessionStorage.removeItem("loica:caja")); } catch (e) {}
+
+  function loop(){
+    const left = Math.max(0, expires - Date.now());
+    bar.style.transform = `scaleX(${left / windowMs})`;
+    if (left <= 300 && !fetching){
+      fetching = true;
+      setTimeout(() => fetchToken().catch(() => {}).finally(() => { fetching = false; }), 600);
+    }
+    requestAnimationFrame(loop);
+  }
+  document.getElementById("full").addEventListener("click", () => document.documentElement.requestFullscreen?.());
+</script>
+</body>
+</html>

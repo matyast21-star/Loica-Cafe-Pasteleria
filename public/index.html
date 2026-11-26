@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loica Pastelería & Cafetería · Casablanca y Las Dichas</title>
+<meta name="description" content="Tortas, pie de limón, kuchen y café de especialidad en Casablanca y Las Dichas. Pide por WhatsApp, junta sellos con el Club Loica y si llegas en bici, tienes descuento.">
+<meta property="og:title" content="Loica Pastelería & Cafetería">
+<meta property="og:description" content="La felicidad tiene sabor a postre. Casablanca y Las Dichas.">
+<meta property="og:image" content="assets/media/p-torta-frutilla.jpg">
+<meta name="theme-color" content="#0B0D15">
+<link rel="icon" href="assets/media/avatar.jpg">
+<link rel="preload" as="image" href="assets/brand/logo-grafito.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Bakery",
+  "name": "Loica Pastelería & Cafetería",
+  "servesCuisine": ["Pastelería", "Café"],
+  "sameAs": ["https://www.instagram.com/loicapasteleria/"],
+  "department": [
+    {"@type": "CafeOrCoffeeShop", "name": "Loica Casablanca",
+     "address": {"@type": "PostalAddress", "streetAddress": "Av. Arturo Prat 224", "addressLocality": "Casablanca", "addressRegion": "Valparaíso", "postalCode": "2480172", "addressCountry": "CL"},
+     "openingHours": ["Mo-Fr 13:00-21:30", "Sa-Su 15:00-21:30"]},
+    {"@type": "CafeOrCoffeeShop", "name": "Loica Las Dichas",
+     "address": {"@type": "PostalAddress", "addressLocality": "Las Dichas, Casablanca", "addressRegion": "Valparaíso", "addressCountry": "CL"},
+     "openingHours": ["Th-Fr 13:30-21:30", "Sa-Su 09:00-21:30"]}
+  ]
+}
+</script>
+</head>
+<body>
+
+<!-- Intro: el pecho rojo de la loica abre la página -->
+<div class="intro" aria-hidden="true">
+  <div class="intro__dot"></div>
+  <img class="intro__word" src="assets/brand/logo-grafito.png" alt="" width="472" height="188">
+</div>
+
+<a class="skip" href="#carta">Saltar a la carta</a>
+
+<header class="nav" id="top">
+  <a class="nav__brand" href="#top" aria-label="Loica, inicio">
+    <img class="nav__avatar" src="assets/media/avatar.jpg" alt="" width="40" height="40">
+    <span class="wordmark">LoicA</span>
+  </a>
+  <nav class="nav__links" aria-label="Secciones">
+    <a href="#vitrina">Vitrina</a>
+    <a href="#carta">Carta</a>
+    <a href="#club">Club Loica</a>
+    <a href="#ciclistas">Ciclistas</a>
+    <a href="#locales">Locales</a>
+  </nav>
+  <button class="cart-btn" type="button" data-open-cart aria-label="Ver tu pedido">
+    <span class="cart-btn__icon">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4.5 10.5h15v9.5h-15zM3.5 7.5h17v3h-17zM12 7.5V20M12 7.5c-1.2-3.2-5.2-3.4-4.3-.6M12 7.5c1.2-3.2 5.2-3.4 4.3-.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <b class="cart-count" data-cart-count>0</b>
+    </span>
+    <span class="cart-btn__label">Tu pedido</span>
+    <span class="cart-btn__total" data-cart-total></span>
+  </button>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero__copy">
+    <h1 class="hero__title">
+      <span class="wordmark hero__word">LoicA</span>
+      <span class="hero__sub">Pastelería <i>&amp;</i> Cafetería</span>
+    </h1>
+    <p class="script hero__tag">La felicidad tiene sabor a postre
+      <svg class="swoosh" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 22 C 120 4, 260 4, 396 14" /></svg>
+    </p>
+
+    <div class="branch-pick" role="radiogroup" aria-label="Elige tu local">
+      <p class="branch-pick__q">¿A cuál Loica vienes?</p>
+      <div class="branch-pick__opts">
+        <button type="button" role="radio" class="branch-opt" data-branch="casablanca">
+          <span class="branch-opt__name">Casablanca</span>
+          <span class="branch-opt__status" data-status="casablanca">Arturo Prat 224</span>
+        </button>
+        <button type="button" role="radio" class="branch-opt" data-branch="dichas">
+          <span class="branch-opt__name">Las Dichas</span>
+          <span class="branch-opt__status" data-status="dichas">Camino a Algarrobo</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="hero__ctas">
+      <a class="btn btn--red" href="#carta">Ver la carta y pedir</a>
+      <a class="btn btn--ghost" href="#locales">Cómo llegar</a>
+    </div>
+  </div>
+
+  <figure class="hero__media">
+    <button type="button" class="hero__bird" aria-label="La loica de Loica" hidden>
+      <img src="assets/brand/loica.png" alt="" width="178" height="188" onload="this.parentNode.hidden=false" onerror="this.parentNode.remove()">
+    </button>
+    <video class="hero__video" src="assets/media/v-loica-abierto.mp4" poster="assets/media/v-terraza.jpg" autoplay muted loop playsinline preload="auto" aria-label="Recorrido por Loica: terraza, galletas y tortas"></video>
+    <figcaption class="hero__ring">
+      <span class="sr-only">Terraza, pet friendly y libros</span>
+      <svg viewBox="0 0 500 500" aria-hidden="true">
+        <defs><path id="ring-path" d="M250,250 m-228,0 a228,228 0 1,1 456,0 a228,228 0 1,1 -456,0"/></defs>
+        <text><textPath href="#ring-path" startOffset="0" textLength="1420" lengthAdjust="spacing">Terraza ♥ Pet friendly ♥ Libros ♥ Café de especialidad ♥ Terraza ♥ Pet friendly ♥ Libros ♥ Café de especialidad ♥</textPath></text>
+      </svg>
+    </figcaption>
+  </figure>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Tortas</span><svg><use href="#heart"/></svg><span>Pie de limón</span><svg><use href="#heart"/></svg><span>Kuchen</span><svg><use href="#heart"/></svg><span>Café de especialidad</span><svg><use href="#heart"/></svg><span>Jugos naturales</span><svg><use href="#heart"/></svg><span>Galletas</span><svg><use href="#heart"/></svg>
+    <span>Tortas</span><svg><use href="#heart"/></svg><span>Pie de limón</span><svg><use href="#heart"/></svg><span>Kuchen</span><svg><use href="#heart"/></svg><span>Café de especialidad</span><svg><use href="#heart"/></svg><span>Jugos naturales</span><svg><use href="#heart"/></svg><span>Galletas</span><svg><use href="#heart"/></svg>
+  </div>
+</div>
+
+<!-- VITRINA: carrusel de fotos y videos -->
+<section class="vitrina" id="vitrina" aria-labelledby="vitrina-t">
+  <div class="sec-head">
+    <h2 id="vitrina-t" class="display">Hoy en vitrina</h2>
+    <p>Lo que sale del horno cambia cada día. Esto es lo último que publicamos en Instagram.</p>
+    <div class="carousel-ctrl">
+      <button type="button" class="round" data-car="-1" aria-label="Anterior"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+      <button type="button" class="round" data-car="1" aria-label="Siguiente"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    </div>
+  </div>
+  <div class="carousel" data-carousel tabindex="0" aria-label="Fotos y videos de Loica"></div>
+</section>
+
+<!-- CARTA -->
+<section class="carta" id="carta" aria-labelledby="carta-t">
+  <div class="carta__head">
+    <h2 id="carta-t" class="display">La carta</h2>
+    <p class="carta__lead">Agrega lo que quieras y envíanos el pedido por WhatsApp. Lo retiras en el local que elijas, listo y envuelto.</p>
+    <p class="carta__branch">Pidiendo para <button type="button" class="link-btn" data-switch-branch><span data-branch-name>Casablanca</span> (cambiar)</button></p>
+  </div>
+  <nav class="menu-nav" aria-label="Categorías de la carta" data-menu-nav></nav>
+  <div class="menu" data-menu></div>
+  <aside class="encargo">
+    <div class="encargo__text">
+      <p class="script encargo__kicker">Para celebrar</p>
+      <h3>¿Torta entera para un cumpleaños?</h3>
+      <p>Encárgala con 48 horas. Si es tu cumpleaños, tienes <b>10% de descuento</b> en tortas enteras mostrando tu carnet ese día.</p>
+    </div>
+    <button type="button" class="btn btn--red" data-add="torta-entera">Encargar torta entera</button>
+  </aside>
+</section>
+
+<!-- EXPERIENCIA -->
+<section class="exp" aria-labelledby="exp-t">
+  <h2 id="exp-t" class="display">Para quedarse un rato</h2>
+  <div class="exp__grid">
+    <figure class="exp__big">
+      <img src="assets/media/v-terraza.jpg" alt="Mesa de tronco con suculentas y teteras en la terraza" loading="lazy">
+    </figure>
+    <div class="exp__item">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 40V22h32v18M4 22h40M14 22V12h20v10" /></svg>
+      <h3>Terraza al aire libre</h3>
+      <p>Mesas de madera, plantas y sol de Casablanca. El lugar para el café de la tarde.</p>
+    </div>
+    <div class="exp__item">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="14" cy="16" r="4"/><circle cx="34" cy="16" r="4"/><circle cx="8" cy="27" r="3.5"/><circle cx="40" cy="27" r="3.5"/><path d="M24 24c-6 0-11 8-11 12 0 4 5 4 11 2 6 2 11 2 11-2 0-4-5-12-11-12Z"/></svg>
+      <h3>Pet friendly</h3>
+      <p>Tu perro es bienvenido en la terraza. Le tenemos agua fresca.</p>
+    </div>
+    <div class="exp__item">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 12c-5-4-12-4-18-2v28c6-2 13-2 18 2 5-4 12-4 18-2V10c-6-2-13-2-18 2Zm0 0v28"/></svg>
+      <h3>Libros para leer</h3>
+      <p>Toma uno del estante mientras te tomas el café. Si traes otro, déjalo para el siguiente.</p>
+    </div>
+    <figure class="exp__tall">
+      <img src="assets/media/v-galletas.jpg" alt="Frascos con galletas decoradas" loading="lazy">
+    </figure>
+    <div class="exp__item exp__item--coffee">
+      <img src="assets/media/p-cafe.jpg" alt="Café de especialidad Loica con prensa francesa" loading="lazy">
+      <div>
+        <h3>Nuestro café de especialidad</h3>
+        <p>Café de grano con marca propia. Lo preparamos en la barra o te lo llevas en bolsa para la casa.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CICLISTAS -->
+<section class="bike" id="ciclistas" aria-labelledby="bike-t">
+  <div class="bike__inner">
+    <svg class="bike__icon" viewBox="0 0 120 70" aria-hidden="true"><circle cx="24" cy="46" r="20"/><circle cx="96" cy="46" r="20"/><path d="M24 46l20-28h34l18 28M44 18l16 28 18-28M52 10h14M78 18l-4-10h10"/></svg>
+    <h2 id="bike-t" class="bike__title">¿Llegaste pedaleando?</h2>
+    <p class="bike__big"><span data-bike-pct>10</span>% de descuento</p>
+    <p class="bike__text">En la ruta Casablanca – Las Dichas – Algarrobo paramos todos. Muestra tu bici o tu casco en caja y te descontamos el <span data-bike-pct>10</span>% en todo tu consumo. Los fines de semana Las Dichas abre a las 9:00, justo para el desayuno de la salida.</p>
+    <ul class="bike__perks">
+      <li>Estacionamiento para bicis a la vista</li>
+      <li>Rellenamos tu caramayola con agua</li>
+      <li>Pide por WhatsApp desde la ruta y lo tienes listo al llegar</li>
+    </ul>
+  </div>
+</section>
+
+<!-- CLUB LOICA: tarjeta de fidelización -->
+<section class="club" id="club" aria-labelledby="club-t">
+  <div class="club__copy">
+    <h2 id="club-t" class="display">Club Loica</h2>
+    <p>Por cada compra te sellamos la tarjeta. Al juntar <span data-stamps-goal>7</span> sellos, tu siguiente café con su trozo de torta va por nosotros.</p>
+    <ol class="club__steps">
+      <li>Abre tu tarjeta en el celular y escribe tu nombre.</li>
+      <li>En caja, escanea el QR de Loica o pide que te sellen con la clave.</li>
+      <li><span>Al completar <span data-stamps-goal>7</span> sellos, canjeas tu café con torta.</span></li>
+    </ol>
+    <p class="club__note">La tarjeta queda guardada en este celular.</p>
+  </div>
+
+  <div class="card-wrap">
+    <button type="button" class="loyalty" data-card-open aria-haspopup="dialog" aria-label="Abrir tu tarjeta Club Loica">
+      <span class="loyalty__top">
+        <span class="wordmark">LoicA</span>
+        <span class="script">Club</span>
+      </span>
+      <span class="loyalty__who" data-member-name>Tu tarjeta</span>
+      <span class="loyalty__no">Socio N° <b data-member-no></b></span>
+      <span class="stamps stamps--mini" data-stamps-mini aria-hidden="true"></span>
+      <span class="loyalty__msg" data-loyalty-msg></span>
+      <span class="loyalty__open">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 14h2v2h-2zM14 18h2v2h-2zM18 18h2v2h-2z" fill="currentColor"/></svg>
+        Toca para abrir y sumar sellos
+      </span>
+    </button>
+  </div>
+</section>
+
+<!-- LOCALES -->
+<section class="locales" id="locales" aria-labelledby="loc-t">
+  <h2 id="loc-t" class="display">Dos casas, la misma loica</h2>
+  <div class="loc-grid">
+    <article class="loc" data-loc="casablanca">
+      <div class="loc__map">
+        <iframe title="Mapa de Loica Casablanca" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Pasteler%C3%ADa+y+cafeter%C3%ADa+LOICA,+Av.+Arturo+Prat+224,+Casablanca&z=16&output=embed"></iframe>
+      </div>
+      <div class="loc__body">
+        <h3>Casablanca</h3>
+        <p class="loc__addr">Av. Arturo Prat 224, Casablanca</p>
+        <p class="loc__live" data-live="casablanca"></p>
+        <dl class="hours">
+          <dt>Lunes a viernes</dt><dd>13:00 – 21:30</dd>
+          <dt>Sábado y domingo</dt><dd>15:00 – 21:30</dd>
+        </dl>
+        <div class="loc__ctas">
+          <a class="btn btn--red" target="_blank" rel="noopener" href="https://maps.app.goo.gl/tKHYUVi9uhw1Vvym9">Cómo llegar</a>
+          <button class="btn btn--ghost" type="button" data-order-at="casablanca">Pedir aquí</button>
+        </div>
+      </div>
+    </article>
+    <article class="loc" data-loc="dichas">
+      <div class="loc__map">
+        <iframe title="Mapa de Loica Las Dichas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Las+Dichas,+Casablanca,+Valpara%C3%ADso&z=15&output=embed"></iframe>
+      </div>
+      <div class="loc__body">
+        <h3>Las Dichas</h3>
+        <p class="loc__addr">Las Dichas, camino Casablanca – Algarrobo</p>
+        <p class="loc__live" data-live="dichas"></p>
+        <dl class="hours">
+          <dt>Jueves y viernes</dt><dd>13:30 – 21:30</dd>
+          <dt>Sábado y domingo</dt><dd>9:00 – 21:30</dd>
+          <dt>Lunes a miércoles</dt><dd>Cerrado</dd>
+        </dl>
+        <div class="loc__ctas">
+          <a class="btn btn--red" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Loica+Pasteler%C3%ADa+Las+Dichas+Casablanca">Cómo llegar</a>
+          <button class="btn btn--ghost" type="button" data-order-at="dichas">Pedir aquí</button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- REDES -->
+<section class="social" aria-labelledby="soc-t">
+  <div class="social__head">
+    <h2 id="soc-t" class="display">Síguenos en Instagram</h2>
+    <p>Ahí avisamos la torta del día, los horarios especiales y las sorpresas.</p>
+    <div class="social__ctas">
+      <a class="btn btn--red" href="https://www.instagram.com/loicapasteleria/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>
+        @loicapasteleria</a>
+      <a class="btn btn--ghost-dark" data-wa-link target="_blank" rel="noopener" href="#">Escríbenos por WhatsApp</a>
+      <a class="btn btn--ghost-dark" target="_blank" rel="noopener" href="https://search.google.com/local/writereview?placeid=" data-review>Déjanos tu reseña en Google</a>
+    </div>
+  </div>
+  <div class="ig-grid" data-ig></div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__brand">
+    <img class="foot__logo" src="assets/brand/logo-grafito.png" alt="Loica Pastelería & Cafetería" width="472" height="188" loading="lazy">
+    <p class="script">La felicidad tiene sabor a postre</p>
+  </div>
+  <div class="foot__cols">
+    <div>
+      <h4>Casablanca</h4>
+      <p>Av. Arturo Prat 224<br>Lun a vie 13:00 – 21:30<br>Sáb y dom 15:00 – 21:30</p>
+    </div>
+    <div>
+      <h4>Las Dichas</h4>
+      <p>Jue y vie 13:30 – 21:30<br>Sáb y dom 9:00 – 21:30</p>
+    </div>
+    <div>
+      <h4>Síguenos</h4>
+      <p><a href="https://www.instagram.com/loicapasteleria/" target="_blank" rel="noopener">Instagram</a><br><a data-wa-link href="#" target="_blank" rel="noopener">WhatsApp</a></p>
+    </div>
+  </div>
+  <a class="fluva" href="#" aria-label="Sitio desarrollado por FLUVA">
+    <span>Desarrollado por</span>
+    <span class="fluva__logo">fluva<b>.</b></span>
+  </a>
+</footer>
+
+<!-- Barra fija móvil -->
+<div class="mobile-bar">
+  <a href="#carta" class="btn btn--red">Pedir</a>
+  <button type="button" class="cart-btn cart-btn--bar" data-open-cart aria-label="Ver tu pedido">
+    <span class="cart-btn__icon">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4.5 10.5h15v9.5h-15zM3.5 7.5h17v3h-17zM12 7.5V20M12 7.5c-1.2-3.2-5.2-3.4-4.3-.6M12 7.5c1.2-3.2 5.2-3.4 4.3-.6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <b class="cart-count" data-cart-count>0</b>
+    </span>
+    <span class="cart-btn__label">Tu pedido</span>
+    <span class="cart-btn__total" data-cart-total></span>
+  </button>
+</div>
+
+<!-- Carrito / pedido -->
+<div class="drawer" data-drawer hidden>
+  <div class="drawer__scrim" data-close-cart></div>
+  <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawer-t">
+    <header class="drawer__head">
+      <h2 id="drawer-t">Tu pedido</h2>
+      <button type="button" class="round round--dark" data-close-cart aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg></button>
+    </header>
+    <div class="drawer__items" data-cart-items></div>
+    <form class="order" data-order-form>
+      <fieldset class="order__branch">
+        <legend>Retiro en</legend>
+        <label><input type="radio" name="branch" value="casablanca"> Casablanca</label>
+        <label><input type="radio" name="branch" value="dichas"> Las Dichas</label>
+      </fieldset>
+      <label>Tu nombre<input name="name" required autocomplete="name"></label>
+      <label>¿Cuándo pasas?<input name="when" required placeholder="Ej: hoy 17:30 o sábado 10:00"></label>
+      <label>Notas<textarea name="notes" rows="2" placeholder="Ej: torta con vela, sin azúcar, saludo"></textarea></label>
+      <label class="check"><input type="checkbox" name="bike"> <span>Llego en bici (<span data-bike-pct>10</span>% de descuento, se verifica en caja)</span></label>
+      <div class="totals" data-totals></div>
+      <button class="btn btn--red btn--full" type="submit">Enviar pedido por WhatsApp</button>
+      <p class="order__fine">Te confirmamos por WhatsApp. Pagas al retirar.</p>
+    </form>
+  </aside>
+</div>
+
+<!-- Lightbox de vitrina -->
+<div class="lightbox" data-lightbox hidden>
+  <button type="button" class="round lightbox__close" data-close-lightbox aria-label="Cerrar"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg></button>
+  <div class="lightbox__media" data-lightbox-media></div>
+  <p class="lightbox__cap" data-lightbox-cap></p>
+</div>
+
+<!-- Tarjeta Club Loica ampliada -->
+<div class="card-modal" data-card-modal hidden>
+  <div class="card-modal__scrim" data-card-close></div>
+  <div class="mcard" role="dialog" aria-modal="true" aria-labelledby="mcard-t" data-mcard>
+    <button type="button" class="mcard__close" data-card-close aria-label="Cerrar tarjeta"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2"/></svg></button>
+    <header class="mcard__head">
+      <h2 id="mcard-t"><span class="wordmark">LoicA</span> <span class="script">Club</span></h2>
+      <span class="mcard__no">Socio N° <b data-member-no></b></span>
+    </header>
+    <label class="mcard__name">
+      <span>Nombre</span>
+      <input type="text" maxlength="28" placeholder="Escribe tu nombre" data-loyalty-name autocomplete="given-name">
+    </label>
+    <div class="stamps stamps--big" data-stamps aria-live="polite"></div>
+    <p class="mcard__msg" data-loyalty-msg></p>
+
+    <div class="mcard__actions" data-mode="menu">
+      <button type="button" class="mcard__act" data-mode-go="scan">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span><b>Escanear QR de caja</b><small>Apunta al código que te muestran en caja</small></span>
+      </button>
+      <button type="button" class="mcard__act" data-mode-go="key">
+        <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12h9M18 12v3M21 12v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span><b>Sellar con clave</b><small>El personal escribe la clave en tu celular</small></span>
+      </button>
+    </div>
+
+    <div class="mcard__panel" data-panel="scan" hidden>
+      <div class="scanner">
+        <video data-scan-video playsinline muted></video>
+        <span class="scanner__frame" aria-hidden="true"></span>
+      </div>
+      <p class="mcard__hint" data-scan-msg>Apunta la cámara al código QR de la caja.</p>
+      <button type="button" class="btn btn--ghost-dark btn--full" data-mode-go="menu">Volver</button>
+    </div>
+
+    <form class="mcard__panel" data-panel="key" data-key-form hidden>
+      <p class="mcard__hint">Entrega el celular al personal de Loica para que escriba la clave.</p>
+      <input type="password" maxlength="64" placeholder="Clave del personal" autocomplete="off" autocapitalize="none" spellcheck="false" data-key-input aria-label="Clave del personal">
+      <p class="mcard__err" data-key-err></p>
+      <div class="mcard__btns">
+        <button type="button" class="btn btn--ghost-dark" data-mode-go="menu">Volver</button>
+        <button type="submit" class="btn btn--red" data-key-submit>Sellar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+</svg>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="club-core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

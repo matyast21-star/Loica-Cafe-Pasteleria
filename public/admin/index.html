@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Panel Loica</title>
+<link rel="icon" href="/assets/media/avatar.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Anton&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<!-- Ingreso -->
+<main class="login" data-view="login" hidden>
+  <form class="login__box" data-login>
+    <p class="brand"><span class="wordmark">LoicA</span> <span class="brand__tag">Panel</span></p>
+    <h1>Entra para editar la web</h1>
+    <label class="field">
+      <span>Clave del panel</span>
+      <input type="password" name="password" required autocomplete="current-password" autofocus>
+    </label>
+    <p class="err" data-login-err role="alert"></p>
+    <button class="btn btn--red btn--full" type="submit">Entrar</button>
+    <a class="back" href="/">Volver a la web</a>
+  </form>
+</main>
+
+<!-- Panel -->
+<div class="app" data-view="app" hidden>
+  <header class="top">
+    <a class="brand" href="/" target="_blank" rel="noopener" title="Ver la web"><span class="wordmark">LoicA</span> <span class="brand__tag">Panel</span></a>
+    <nav class="tabs" role="tablist" aria-label="Secciones del panel">
+      <button role="tab" type="button" data-tab="carta" aria-selected="true">Carta</button>
+      <button role="tab" type="button" data-tab="vitrina" aria-selected="false">Fotos y videos</button>
+      <button role="tab" type="button" data-tab="ajustes" aria-selected="false">Ajustes</button>
+    </nav>
+    <button class="link" type="button" data-logout>Salir</button>
+  </header>
+
+  <section class="pane" data-pane="carta" aria-label="Carta">
+    <div class="pane__head">
+      <h2>Carta</h2>
+      <p>Cambia nombres, descripciones y precios. El orden aquí es el orden en la web.</p>
+    </div>
+    <div data-cats></div>
+    <button class="btn btn--ghost" type="button" data-add-cat>+ Agregar categoría</button>
+  </section>
+
+  <section class="pane" data-pane="vitrina" aria-label="Fotos y videos" hidden>
+    <div class="pane__head">
+      <h2>Fotos y videos</h2>
+      <p>Lo que se ve en "Hoy en vitrina" y en la grilla de Instagram. Las fotos se achican solas antes de subir; los videos pueden pesar hasta 24 MB.</p>
+      <label class="btn btn--red upload-btn">
+        + Subir fotos o videos
+        <input type="file" accept="image/*,video/mp4,video/quicktime,video/webm" multiple data-upload hidden>
+      </label>
+    </div>
+    <p class="uploading" data-uploading hidden></p>
+    <div class="gallery" data-gallery></div>
+  </section>
+
+  <section class="pane" data-pane="ajustes" aria-label="Ajustes" hidden>
+    <div class="pane__head">
+      <h2>Ajustes</h2>
+      <p>Datos que usa la web para los pedidos.</p>
+    </div>
+    <div class="card settings">
+      <label class="field">
+        <span>WhatsApp para pedidos</span>
+        <input type="tel" inputmode="tel" data-set="whatsapp" placeholder="56912345678">
+        <small>Con código de país, sin + ni espacios. Ej: 56978975742</small>
+      </label>
+      <label class="field">
+        <span>Descuento para ciclistas (%)</span>
+        <input type="number" min="0" max="100" step="1" data-set="bikeDiscount">
+      </label>
+    </div>
+  </section>
+
+  <footer class="savebar" data-savebar>
+    <span class="savebar__state" data-state>Sin cambios</span>
+    <a class="btn btn--ghost-light" href="/" target="_blank" rel="noopener">Ver la web</a>
+    <button class="btn btn--red" type="button" data-save disabled>Guardar y publicar</button>
+  </footer>
+</div>
+
+<div class="toast" data-toast role="status" aria-live="polite"></div>
+
+<template data-tpl-replace>
+  <input type="file" accept="image/*,video/mp4,video/quicktime,video/webm" hidden>
+</template>
+
+<script src="admin.js"></script>
+</body>
+</html>
