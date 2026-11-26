@@ -1,4 +1,4 @@
-import { isAdmin, json, sameOrigin } from "../../lib/auth.js";
+import { isAdmin, json, sameOrigin } from "../lib/auth.js";
 
 // Contenido editable (carta, vitrina, ajustes) guardado en KV bajo la clave "content".
 // Si todavía no se ha guardado nada, se sirve el archivo inicial public/data/content.json.

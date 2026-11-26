@@ -1,5 +1,5 @@
-import { json, safeEqual } from "../../../lib/auth.js";
-import { STAFF_KEY_HASH, qrIsValid, sha256 } from "../../../lib/club.js";
+import { json, safeEqual } from "../../lib/auth.js";
+import { STAFF_KEY_HASH, qrIsValid, sha256 } from "../../lib/club.js";
 
 // La web del cliente consulta aquí si un código QR de caja o la clave del personal son válidos.
 export async function onRequestPost({ request, env }) {

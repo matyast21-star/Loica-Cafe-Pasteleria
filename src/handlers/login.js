@@ -1,4 +1,4 @@
-import { makeSessionCookie, safeEqual, json, sameOrigin } from "../../lib/auth.js";
+import { makeSessionCookie, safeEqual, json, sameOrigin } from "../lib/auth.js";
 
 export async function onRequestPost({ request, env }) {
   if (!env.ADMIN_PASSWORD) return json({ error: "Falta configurar la clave del panel (ADMIN_PASSWORD) en Cloudflare." }, 500);

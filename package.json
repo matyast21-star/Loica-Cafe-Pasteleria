@@ -3,12 +3,11 @@
   "version": "1.0.0",
   "description": "Web de Loica Pastelería & Cafetería (Cloudflare Pages)",
   "scripts": {
-    "dev": "wrangler pages dev --port 8781 --ip 127.0.0.1",
-    "deploy": "wrangler pages deploy"
+    "dev": "wrangler dev --port 8781 --ip 127.0.0.1",
+    "deploy": "wrangler deploy"
   },
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
   "devDependencies": {
     "wrangler": "^4.168.0"
   },

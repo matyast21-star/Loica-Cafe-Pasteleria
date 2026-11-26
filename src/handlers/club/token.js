@@ -1,5 +1,5 @@
-import { json, safeEqual, sameOrigin } from "../../../lib/auth.js";
-import { STAFF_KEY_HASH, WINDOW_SEC, currentWindow, qrToken, sha256 } from "../../../lib/club.js";
+import { json, safeEqual, sameOrigin } from "../../lib/auth.js";
+import { STAFF_KEY_HASH, WINDOW_SEC, currentWindow, qrToken, sha256 } from "../../lib/club.js";
 
 // La pantalla de caja pide aquí el código QR vigente (requiere la clave del personal).
 export async function onRequestPost({ request, env }) {

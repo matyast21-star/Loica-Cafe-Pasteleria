@@ -1,4 +1,4 @@
-import { isAdmin, json, sameOrigin } from "../../lib/auth.js";
+import { isAdmin, json, sameOrigin } from "../lib/auth.js";
 
 // Sube una foto o video al KV "CONTENT" con la clave media:uploads/<archivo>.
 // KV acepta hasta 25 MB por archivo; el panel comprime las fotos antes de subirlas.
